@@ -1,0 +1,47 @@
+prova = 1
+pesos = 1
+soma = 0
+total = 1
+
+def inicio():
+  global total
+  total = int(input('Quantas provas você quer calcular? '))
+  if (input('Suas notas têm pesos diferentes? [sim / nao] ') == "nao"):
+    simples()
+  else:
+    ponderada()
+
+def simples():
+  global soma
+  global total
+
+  for i in range(1, total+1):
+    n = float(input(f'Qual a sua {i}ª nota? '))
+    soma = soma + n
+  
+  media = soma/total
+  print('Sua média é:', media)
+  if (input('Calcular outra matéria? [sim / nao] ') == "sim"):
+    inicio()             
+
+
+def ponderada():
+  global prova
+  global pesos
+  global soma
+  global total
+
+  while (prova <= total):
+    n = float(input(f'Qual a sua {prova}ª nota? '))
+    p = float(input(f'Qual o peso da {prova}ª prova? '))
+    soma = soma + (n * p)
+    prova += 1
+    pesos += p
+
+  media = soma/pesos
+  print('Sua média é:', media)      
+
+  if (input('Calcular outra matéria? [sim / nao] ') == "sim"):
+    inicio()             
+
+inicio()
